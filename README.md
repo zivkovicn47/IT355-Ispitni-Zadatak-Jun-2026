@@ -5,17 +5,23 @@ Cilj je obezbediti autentifikaciju, autorizaciju, upravljanje terenima i rezerva
 
 ## Zadatak
 
-- Registracija i prijava korisnika
-- JWT autentifikacija i autorizacija
-- Dve uloge: `PLAYER` i `MANAGER`
-- Manager može da kreira, menja i briše terene
-- Player može da pregleda terene i kreira rezervacije
-- Manager može da pregleda i odobri/odbije rezervacije
+Razviti platformu koja omogućava igračima i upravnicima teniskog kluba da se registruju, prijave i koriste sistem za online rezervaciju teniskih terena koristeći Spring Boot i REST pristup.
+
+- Implementirati REST endpoint za registraciju i prijavu korisnika
+- Omogućiti autentifikaciju i autorizaciju koristeći Spring Security
+- Koristiti heširanje lozinki i zaštitu ruta putem JWT tokena
+- Postaviti dve vrste korisnika/uloga: `PLAYER` (igrač) i `MANAGER` (upravnik kluba)
+- Igrači mogu pregledati dostupne terene po podlozi i osvetljenju
+- Igrači mogu slati zahteve za rezervaciju odabranog termina
+- Upravnici mogu upravljati inventarom terena (dodavanje novih, izmena, brisanje)
+- Upravnici mogu odobravati ili odbijati rezervacije
+- Sistem mora sprovesti striktna poslovna pravila za sprečavanje preklapanja termina i ograničenje maksimalnog vremena igranja
+
 - Poslovna pravila:
   - rezervacije traju najviše 2 sata
-  - start mora biti pre enda
+  - početak mora biti pre kraja termina
   - ne sme postojati preklapanje sa već odobrenim rezervacijama
-  - prilikom odobravanja rezervacije, preklapajući zahtevi koji su u statusu `PENDING` se odbijaju
+  - prilikom odobravanja rezervacije, preklapajući zahtevi koji su u statusu `PENDING` se automatski odbijaju
 
 ## Kako je radjeno
 
