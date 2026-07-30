@@ -5,23 +5,36 @@ Cilj je obezbediti autentifikaciju, autorizaciju, upravljanje terenima i rezerva
 
 ## Zadatak
 
-Razviti platformu koja omogućava igračima i upravnicima teniskog kluba da se registruju, prijave i koriste sistem za online rezervaciju teniskih terena koristeći Spring Boot i REST pristup.
+Razviti platformu koja omogućava igračima i upravnicima teniskog kluba da se registruju, prijave i koriste sistem za online rezervaciju teniskih terena koristeći Spring Boot okvir i REST pristup. Igrači mogu pregledati dostupne terene na osnovu podloge i osvetljenja, te slati zahteve za rezervaciju određenog termina. Upravnici kluba upravljaju inventarom terena (dodavanje novih, izmena specifikacija) i odobravaju ili odbijaju rezervacije. Sistem mora sprovesti striktna poslovna pravila kako bi se sprečilo preklapanje termina i ograničilo maksimalno vreme igranja.
 
-- Implementirati REST endpoint za registraciju i prijavu korisnika
-- Omogućiti autentifikaciju i autorizaciju koristeći Spring Security
-- Koristiti heširanje lozinki i zaštitu ruta putem JWT tokena
-- Postaviti dve vrste korisnika/uloga: `PLAYER` (igrač) i `MANAGER` (upravnik kluba)
-- Igrači mogu pregledati dostupne terene po podlozi i osvetljenju
-- Igrači mogu slati zahteve za rezervaciju odabranog termina
-- Upravnici mogu upravljati inventarom terena (dodavanje novih, izmena, brisanje)
-- Upravnici mogu odobravati ili odbijati rezervacije
-- Sistem mora sprovesti striktna poslovna pravila za sprečavanje preklapanja termina i ograničenje maksimalnog vremena igranja
+### Funkcionalni zahtevi
 
-- Poslovna pravila:
-  - rezervacije traju najviše 2 sata
-  - početak mora biti pre kraja termina
-  - ne sme postojati preklapanje sa već odobrenim rezervacijama
-  - prilikom odobravanja rezervacije, preklapajući zahtevi koji su u statusu `PENDING` se automatski odbijaju
+1. Registracija i prijava korisnika (5 poena)
+   - Implementirati REST endpoint za registraciju i prijavu novih korisnika. (1 poen)
+   - Omogućiti autentifikaciju i autorizaciju koristeći Spring Security (heširanje lozinki, zaštita ruta putem JWT-a ili sesije). (3 poena)
+   - Postaviti dve vrste korisnika/uloga: player (igrač) i manager (upravnik kluba). (1 poen)
+
+2. Platforma za igrače (6 poena)
+   - Implementirati REST endpoint za dobijanje liste svih teniskih terena sa osnovnim podacima (broj terena, vrsta podloge: šljaka/beton/trava, prisustvo reflektora za noćno osvetljenje). (1.5 poena)
+   - Implementirati REST endpoint za pregled detalja i zauzetosti određenog terena po njegovom ID-u. (1.5 poena)
+   - Dodati mogućnost slanja zahteva za rezervaciju terena (sadrži ID terena, datum, vreme početka i vreme kraja). (1 poen)
+   - Poslovna pravila rezervacije: Po kreiranju, rezervacija dobija status PENDING. Trajanje pojedinačne rezervacije ne sme preći maksimalno 2 sata. Sistem ne sme dozvoliti kreiranje zahteva ukoliko se termin preklapa sa već odobrenom rezervacijom (APPROVED) za taj isti teren. (2 poena)
+
+3. Platforma za upravnike kluba (6 poena)
+   - Implementirati REST endpoint-e za dodavanje novog terena, izmenu podataka o terenu (podloga, osvetljenje, opis) i brisanje terena po ID-u. (2 poena)
+   - Implementirati REST endpoint za pregled svih pristiglih rezervacija igrača, uz mogućnost filtriranja po statusu (PENDING, APPROVED, REJECTED). (2 poena)
+   - Implementirati REST endpoint za promene statusa rezervacije (odobravanje ili odbijanje). Kada upravnik odobri zahtev (APPROVED), taj termin se zvanično blokira; svi ostali preklapajući PENDING zahtevi za taj teren i taj termin moraju automatski biti odbijeni (REJECTED). (2 poena)
+
+### Tehnički zahtevi
+
+1. Testiranje (2 poena)
+   - Test 1: Potvrditi da zahtev za rezervaciju prolazi ako je teren slobodan i trajanje kraće od 2 sata, a vraća grešku (400 Bad Request / 409 Conflict) ako korisnik pokušava da zapiše teren na npr. 3 sata ili u zauzetom slotu. (1 poen)
+   - Test 2: Nakon što upravnik odobri rezervaciju, sledeći pokušaj rezervacije koji se vremenski seče sa odobrenim terminom mora biti odbijen. (1 poen)
+
+2. Dokumentacija za Postman (1 poen)
+   - Dokumentovati sve REST endpoint-e aplikacije koristeći Swagger/OpenAPI specifikaciju (registracija/prijava, upravljanje terenima, slanje i obrada rezervacija sa pripadajućim validacijama). (1 poen)
+
+Projekti koji nisu funkcionalni (ne mogu se pokrenuti usled grešaka u kodu) se ne ocenjuju.
 
 ## Kako je radjeno
 
